@@ -82,8 +82,8 @@ impl<R: Clone + One + Zero> Matrix<R> {
     /// Create a `n * n` identity matrix
     pub fn identity(n: usize) -> Self {
         let mut m = Self::zero(n, n);
-        for i in 0..n {
-            m.vals[i][i] = R::one();
+        for (i, row) in m.vals.iter_mut().enumerate() {
+            row[i] = R::one();
         }
         m
     }
