@@ -88,8 +88,8 @@ impl Cyclotomic for RqPoly {
     fn rot(&mut self) {
         let mut buf = -self.0[Self::dimension() - 1];
 
-        for i in 0..Self::dimension() {
-            swap(&mut buf, &mut self.0[i]);
+        for coeff in self.0.iter_mut().take(Self::dimension()) {
+            swap(&mut buf, coeff);
         }
     }
 }
